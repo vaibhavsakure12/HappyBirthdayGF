@@ -1,95 +1,88 @@
-// Cursor following effect
-const cursor = document.querySelector('.cursor');
-document.addEventListener('mousemove', (e) => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-});
+const viewer = document.getElementById('viewer');
 
-// Typing effect for greeting
-const greetingText = "Hey You Know What! You're the most adorable human i ever met! 💖";
-const greetingElement = document.querySelector('.greeting');
-let charIndex = 0;
+if (viewer && typeof viewer.showModal === 'function') {
+  const prints = Array.from(document.querySelectorAll('[data-photo]'));
+  const image = document.getElementById('viewer-image');
+  const caption = document.getElementById('viewer-caption');
+  const count = document.getElementById('viewer-count');
+  let current = 0;
 
-function typeGreeting() {
-    if (charIndex < greetingText.length) {
-        greetingElement.textContent += greetingText.charAt(charIndex);
-        charIndex++;
-        setTimeout(typeGreeting, 100);
+  function showPhoto(index) {
+    current = (index + prints.length) % prints.length;
+    const print = prints[current];
+    image.src = print.href;
+    image.alt = print.querySelector('img').alt;
+    caption.textContent = print.querySelector('figcaption').textContent;
+    count.textContent = 'PHOTO ' + (current + 1) + ' / ' + prints.length;
+    if (!viewer.open) viewer.showModal();
+  }
+
+  prints.forEach((print, index) => {
+    print.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showPhoto(index);
+    });
+  });
+
+  document.getElementById('previous').addEventListener('click', () => showPhoto(current - 1));
+  document.getElementById('next').addEventListener('click', () => showPhoto(current + 1));
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showPhoto(current + (event.key === 'ArrowLeft' ? -1 : 1));
     }
+  });
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  function openLinkedPhoto() {
+    const index = prints.findIndex((print) => print.dataset.photo === location.hash.slice(1));
+    if (index >= 0) {
+      prints[index].focus({ preventScroll: true });
+      showPhoto(index);
+    }
+  }
+  viewer.addEventListener('close', () => {
+    if (prints.some((print) => '#' + print.dataset.photo === location.hash)) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  });
+  window.addEventListener('hashchange', openLinkedPhoto);
+  openLinkedPhoto();
 }
 
-// Create floating elements
-const floatingElements = ['💖', '✨', '🌸', '💫', '💕'];
-function createFloating() {
-    const element = document.createElement('div');
-    element.className = 'floating';
-    element.textContent = floatingElements[Math.floor(Math.random() * floatingElements.length)];
-    element.style.left = Math.random() * 100 + 'vw';
-    element.style.top = Math.random() * 100 + 'vh';
-    element.style.fontSize = (Math.random() * 20 + 20) + 'px';
-    document.body.appendChild(element);
+const wishButton = document.getElementById('wish-button');
 
-    gsap.to(element, {
-        y: -500,
-        x: Math.random() * 100 - 50,
-        rotation: Math.random() * 360,
-        duration: Math.random() * 5 + 5,
-        opacity: 1,
-        ease: "none",
-        onComplete: () => element.remove()
-    });
+if (wishButton) {
+  const card = wishButton.closest('.wish-card');
+  const label = wishButton.querySelector('span');
+  const status = document.getElementById('wish-status');
+
+  function sprinkle() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const burst = document.createElement('div');
+    burst.className = 'confetti';
+    burst.setAttribute('aria-hidden', 'true');
+    const colors = ['#c75460', '#dba947', '#59836a', '#cb8392'];
+    for (let i = 0; i < 24; i++) {
+      const piece = document.createElement('i');
+      const angle = (i / 24) * Math.PI * 2;
+      const radius = 48 + Math.random() * 62;
+      piece.style.setProperty('--x', Math.cos(angle) * radius + 'px');
+      piece.style.setProperty('--y', (Math.sin(angle) * radius - 20) + 'px');
+      piece.style.setProperty('--spin', (Math.random() * 320 - 160) + 'deg');
+      piece.style.setProperty('--c', colors[i % colors.length]);
+      burst.append(piece);
+    }
+    card.querySelector('.dessert').append(burst);
+    setTimeout(() => burst.remove(), 1250);
+  }
+
+  wishButton.addEventListener('click', () => {
+    const made = card.classList.toggle('wish-made');
+    label.textContent = made ? 'Light it again' : 'Blow out the candle';
+    status.textContent = made ? 'May it come true, Swinal. Happy 18th!' : '';
+    if (made) sprinkle();
+  });
 }
-
-// Initialize animations
-window.addEventListener('load', () => {
-    // Title animation
-    gsap.to('h1', {
-        opacity: 1,
-        duration: 1,
-        y: 20,
-        ease: "bounce.out"
-    });
-
-    // Button animation
-    gsap.to('.cta-button', {
-        opacity: 1,
-        duration: 1,
-        y: -20,
-        ease: "back.out"
-    });
-
-    // Start typing effect
-    typeGreeting();
-
-    // Create floating elements periodically
-    setInterval(createFloating, 1000);
-});
-
-// Hover effects
-       // Hover effects
-       document.querySelectorAll('.cta-button').forEach(button => {
-        button.addEventListener('mouseenter', () => {
-            gsap.to(button, {
-                scale: 1.1,
-                duration: 0.3
-            });
-        });
-
-        button.addEventListener('mouseleave', () => {
-            gsap.to(button, {
-                scale: 1,
-                duration: 0.3
-            });
-        });
-
-        // Smooth page transition on click
-        button.addEventListener('click', () => {
-            gsap.to('body', {
-                opacity: 0,
-                duration: 1,
-                onComplete: () => {
-                    window.location.href = 'cause.html'; // Replace with the actual URL of the next page
-                }
-            });
-        });
-    });

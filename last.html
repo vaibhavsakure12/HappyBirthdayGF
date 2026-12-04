@@ -1,409 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Beautiful Memories ✨</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;500;600&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            min-height: 100vh;
-            background: linear-gradient(135deg,
-                    #ffd1dc 0%,
-                    #e6e6fa 25%,
-                    #ffefd5 50%,
-                    #e6e6fa 75%,
-                    #ffd1dc 100%);
-            background-size: 400% 400%;
-            animation: gradientFlow 15s ease infinite;
-            font-family: 'Quicksand', sans-serif;
-            overflow-x: hidden;
-            color: #4a4a4a;
-        }
-
-        @keyframes gradientFlow {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-
-            100% {
-                background-position: 0% 50%;
-            }
-        }
-
-        /* Enhanced Sparkle Effect */
-        .magic-sparkles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .sparkle {
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: white;
-            animation: twinkle var(--duration, 4s) ease-in-out infinite;
-            opacity: 0;
-        }
-
-        @keyframes twinkle {
-
-            0%,
-            100% {
-                opacity: 0;
-                transform: scale(0.5);
-            }
-
-            50% {
-                opacity: 0.8;
-                transform: scale(1);
-            }
-        }
-
-        /* Generate 50 sparkles with different positions and animations */
-        .magic-sparkles::before,
-        .magic-sparkles::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background-image: radial-gradient(circle, white 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: sparkleLayer 8s linear infinite;
-            opacity: 0.5;
-        }
-
-        .magic-sparkles::after {
-            animation-delay: -4s;
-            transform: rotate(45deg);
-        }
-
-        @keyframes sparkleLayer {
-            0% {
-                transform: translateY(0);
-            }
-
-            100% {
-                transform: translateY(-50px);
-            }
-        }
-
-        /* Floating Hearts */
-        .floating-hearts {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        .heart {
-            position: absolute;
-            font-size: 1.5rem;
-            color: rgba(255, 105, 180, 0.6);
-            animation: floatHeart var(--float-duration, 6s) ease-in-out infinite;
-            animation-delay: var(--delay, 0s);
-        }
-
-        @keyframes floatHeart {
-            0% {
-                transform: translate(0, 100vh) rotate(0deg);
-            }
-
-            100% {
-                transform: translate(var(--translate-x, 0), -100vh) rotate(360deg);
-            }
-        }
-
-        /* Welcome Section */
-        .welcome {
-            text-align: center;
-            padding: 4rem 2rem;
-            position: relative;
-            z-index: 3;
-        }
-
-        .welcome h1 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 4rem;
-            color: #ff69b4;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-            animation: fadeInScale 2s ease;
-        }
-
-        .welcome p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 1.5rem auto;
-            line-height: 1.6;
-            animation: fadeIn 2s ease 0.5s both;
-        }
-
-        /* Enhanced Memory Cards */
-        .memory-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            z-index: 3;
-            position: relative;
-        }
-
-        .memory-card {
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 20px;
-            padding: 1.5rem;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .memory-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .memory-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-            transform: translateX(-100%);
-            transition: 0.5s;
-        }
-
-        .memory-card:hover::before {
-            transform: translateX(100%);
-        }
-
-        .memory-img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 15px;
-            margin-bottom: 1rem;
-            transition: transform 0.5s ease;
-        }
-
-        .memory-card:hover .memory-img {
-            transform: scale(1.05);
-        }
-
-        .memory-date {
-            font-family: 'Dancing Script', cursive;
-            color: #ff69b4;
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .memory-caption {
-            font-size: 1rem;
-            line-height: 1.5;
-            color: #666;
-        }
-
-        /* Final Message Section */
-        .final-message {
-            text-align: center;
-            padding: 4rem 2rem;
-            background: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(10px);
-            margin-top: 3rem;
-            position: relative;
-            z-index: 3;
-        }
-
-        .final-message h2 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 3rem;
-            color: #ff69b4;
-            margin-bottom: 2rem;
-            animation: heartbeat 2s infinite;
-        }
-
-        @keyframes heartbeat {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.1);
-            }
-        }
-
-        .final-message p {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto 2rem;
-            line-height: 1.8;
-        }
-
-        .goodbye-btn {
-            display: inline-block;
-            padding: 1rem 2rem;
-            font-size: 1.2rem;
-            background: linear-gradient(45deg, #ff69b4, #da70d6);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
-            animation: float 3s infinite ease-in-out;
-        }
-
-        .goodbye-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        /* Animations */
-        @keyframes fadeInScale {
-            0% {
-                opacity: 0;
-                transform: scale(0.8);
-            }
-
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        @keyframes fadeIn {
-            0% {
-                opacity: 0;
-            }
-
-            100% {
-                opacity: 1;
-            }
-        }
-
-        /* Generate Hearts */
-        .js-generate-hearts {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.4);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(45deg, #ff69b4, #da70d6);
-            border-radius: 6px;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .welcome h1 {
-                font-size: 3rem;
-            }
-
-            .memory-container {
-                grid-template-columns: 1fr;
-            }
-
-            .final-message h2 {
-                font-size: 2.5rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7ee">
+  <meta name="description" content="Ten frames from our camera roll for Swinal’s 18th birthday.">
+  <title>Our photo album | Birthday Post</title>
+  <link rel="icon" href="assets/strawberry.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
-<body>
-    <div class="magic-sparkles"></div>
-    <div class="floating-hearts">
-        <!-- Hearts will be generated via CSS -->
-        <div class="heart" style="--float-duration: 6s; --delay: 0s; --translate-x: 20px;">💝</div>
-        <div class="heart" style="--float-duration: 8s; --delay: 1s; --translate-x: -30px;">💖</div>
-        <div class="heart" style="--float-duration: 7s; --delay: 2s; --translate-x: 40px;">💗</div>
-        <div class="heart" style="--float-duration: 9s; --delay: 3s; --translate-x: -20px;">💓</div>
-        <div class="heart" style="--float-duration: 5s; --delay: 4s; --translate-x: 30px;">💕</div>
-    </div>
-
-    <section class="welcome">
-        <h1>Our Beautiful Moments Together</h1>
-        <p>Every moment spent with you has been magical. Let's cherish these precious memories ...</p>
-    </section>
-
-    <div class="memory-container">
-        <div class="memory-card">
-            <img src="./d1.jpg" alt="First Date" class="memory-img">
-            <div class="memory-date">Her Smile Says It All</div>
-            <div class="memory-caption">You’re truly one of the sweetest girls I know, and I feel lucky to have a sis
-                like you.❤️</div>
-        </div>
-        <div class="memory-card">
-            <img src="./d2.jpg" alt="Beach Day" class="memory-img">
-            <div class="memory-date">Together Vibes</div>
-            <div class="memory-caption">May your journey ahead be filled with happiness, success, and endless
-                smiles.😊💕</div>
-        </div>
-        <div class="memory-card">
-            <img src="./d3.jpg" alt="Movie Night" class="memory-img">
-            <div class="memory-date">Pretty Soul</div>
-            <div class="memory-caption">Keep being the amazing person you are—you make every moment brighter.🌸💖</div>
-        </div>
-
-    </div>
-
-    <section class="final-message">
-        <h2>Thank You for the Memories</h2>
-        <p>Every laugh, every chat, and every moment we’ve shared has been truly special.💫<br>
-            I’m so grateful for the bond we have, and for the positivity you always bring into my life.<br>
-            On your birthday, I just wish for endless happiness, love, and success to come your way.🌸</p>
-        <p>You deserve all the joy in the world—keep shining and spreading your beautiful energy.✨</p>
-        <a href="#" class="goodbye-btn">Until We Meet Again 💝</a>
-    </section>
-</body>
-
-</html>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-envelope" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="i-album" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M8 3v18M3 7h4M3 12h4M3 17h4m7-2 4-4 3 3"/><circle cx="13" cy="8" r="1"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M8 3v5m8-5v5M4 10h16m-12 4h2m3 0h2"/></symbol>
+<symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 19v-7c3-2 5-2 8 0 2 2 4 2 8 0v7zM3 20h18M4 12V9h16v3M8 9V6m4 3V5m4 4V6"/><path d="m8 3 .1.1M12 2l.1.1M16 3l.1.1"/></symbol>
+<symbol id="i-berry" viewBox="0 0 24 24"><path d="M12 8C5 4 2 9 5 15c2 4 6 7 7 7s5-4 7-8c2-5-1-9-7-6ZM8 3l4 4 4-4m-4 4 1-5"/><path d="m8 11 .1.2m5-1 .1.2m3 3 .1.2m-6 1 .1.2m2 3 .1.2"/></symbol>
+<symbol id="i-chocolate" viewBox="0 0 24 24"><g transform="rotate(28 12 12)"><rect x="6" y="2" width="12" height="20" rx="1"/><path d="M6 8h12M6 13h12m-6-11v11m-6 1 5 2 7-3"/></g></symbol>
+<symbol id="i-cone" viewBox="0 0 24 24"><path d="m6 12 6 10 6-10M6 12c-3 0-3-4 0-5a6 6 0 0 1 12 0c3 1 3 5 0 5H6Zm2 2 5 5m2-5-4 4"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1Z"/></symbol>
+<symbol id="i-candle" viewBox="0 0 24 24"><path d="M9 20V10h6v10m-8 0h10m-7-6 4-2m-4 6 4-2m-2-9c-3 0-3-3 0-6 0 2 4 5 0 6Z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol></svg>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="index.html" aria-label="Birthday Post, home"><span class="brand-stamp"><img src="assets/strawberry.svg" alt=""></span>Birthday Post<span class="brand-period">.</span></a>
+  <nav aria-label="Main navigation"><a href="index.html">The cover</a>
+    <a href="last.html" aria-current="page">Photo album</a>
+    <a href="cause.html">Your letter</a></nav>
+  <span class="date-tag"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-calendar"/></svg> <time datetime="2026-12-05">05 DEC</time></span>
+</div></header>
+<main id="main" class="wrap gallery-page">
+  <div class="page-intro"><p class="kicker"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-album"/></svg> From our camera roll</p><h1>The photo <em>album.</em></h1><p>Ten photos, including all those takes in the mirror. Tap a print to see the whole frame.</p></div>
+  <div class="gallery-grid"><a aria-label="View photo, Us, in one frame" class="print print-0" href="assets/photos/the-two-of-us.webp" data-photo="the-two-of-us">
+  <figure><div class="print-image"><img src="assets/photos/the-two-of-us.webp" alt="Black-and-white selfie of the two of us" loading="eager" width="899" height="1599"><span class="enlarge"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-expand"/></svg></span></div>
+  <figcaption>Us, in one frame</figcaption></figure>
+</a>
+<a aria-label="View photo, The birthday girl" class="print print-1" href="assets/photos/swinal.webp" data-photo="swinal">
+  <figure><div class="print-image"><img src="assets/photos/swinal.webp" alt="Swinal wearing glasses with a little Spider-Man in the frame" loading="eager" width="899" height="1599"><span class="enlarge"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-expand"/></svg></span></div>
+  <figcaption>The birthday girl</figcaption></figure>
+</a>
+<a aria-label="View photo, The mirror series" class="print print-2" href="assets/photos/mirror-wide.webp" data-photo="mirror-wide">
+  <figure><div class="print-image"><img src="assets/photos/mirror-wide.webp" alt="A wide mirror selfie of us standing together" loading="eager" width="899" height="1599"><span class="enlarge"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-expand"/></svg></span></div>
+  <figcaption>The mirror series</figcaption></figure>
+</a>
+<a aria-label="View photo, Side by side" class="print print-0" href="assets/photos/side-by-side.webp" data-photo="side-by-side">
+  <figure><div class="print-image"><img src="assets/photos/side-by-side.webp" alt="The two of us close together in the mirror" loading="lazy" width="899" height="1599"><span class="enlarge"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-expand"/></svg></span></div>
+  <figcaption>Side by side</figcaption></figure>
+</a>
+<a aria-label="View photo, A little closer" class="print print-1" href="assets/photos/mirror-close.webp" data-photo="mirror-close">
+  <figure><div class="print-image"><img src="assets/photos/mirror-close.webp" alt="A closer black-and-white mirror photo of us" loading="lazy" width="899" height="1599"><span class="enlarge"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-expand"/></svg></span></div>
+  <figcaption>A little closer</figcaption></figure>
+</a>
+<a aria-label="View photo, Caught smiling" class="print print-2" href="assets/photos/caught-smiling.webp" data-photo="caught-smiling">
+  <figure><div class="print-image"><img src="assets/photos/caught-smiling.webp" alt="Swinal holding the phone as we smile in the mirror" loading="lazy" width="899" height="1599"><span class="enlarge"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-expand"/></svg></span></div>
+  <figcaption>Caught smiling</figcaption></figure>
+</a>
+<a aria-label="View photo, Looking up" class="print print-0" href="assets/photos/looking-up.webp" data-photo="looking-up">
+  <figure><div class="print-image"><img src="assets/photos/looking-up.webp" alt="The two of us looking toward the phone" loading="lazy" width="899" height="1599"><span class="enlarge"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-expand"/></svg></span></div>
+  <figcaption>Looking up</figcaption></figure>
+</a>
+<a aria-label="View photo, One more take" class="print print-1" href="assets/photos/one-more-take.webp" data-photo="one-more-take">
+  <figure><div class="print-image"><img src="assets/photos/one-more-take.webp" alt="Our reflection in a tall mirror" loading="lazy" width="899" height="1599"><span class="enlarge"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-expand"/></svg></span></div>
+  <figcaption>One more take</figcaption></figure>
+</a>
+<a aria-label="View photo, Back in the frame" class="print print-2" href="assets/photos/in-the-mirror.webp" data-photo="in-the-mirror">
+  <figure><div class="print-image"><img src="assets/photos/in-the-mirror.webp" alt="Another candid frame from our mirror photos" loading="lazy" width="899" height="1599"><span class="enlarge"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-expand"/></svg></span></div>
+  <figcaption>Back in the frame</figcaption></figure>
+</a>
+<a aria-label="View photo, One for the album" class="print print-0" href="assets/photos/last-frame.webp" data-photo="last-frame">
+  <figure><div class="print-image"><img src="assets/photos/last-frame.webp" alt="A tilted mirror photo from our camera roll" loading="lazy" width="899" height="1599"><span class="enlarge"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-expand"/></svg></span></div>
+  <figcaption>One for the album</figcaption></figure>
+</a></div>
+  <div class="album-end"><a href="cause.html" class="btn primary"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-envelope"/></svg> Read your letter</a></div>
+</main>
+<dialog id="viewer" aria-labelledby="viewer-caption"><div class="viewer-inner"><div class="viewer-bar"><span class="viewer-count" id="viewer-count"></span><form method="dialog"><button class="icon-button" aria-label="Close photo"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+  <figure class="viewer-figure"><img id="viewer-image" alt=""><figcaption aria-live="polite" id="viewer-caption"></figcaption></figure>
+  <div class="viewer-controls"><button id="previous" class="icon-button" aria-label="Previous photo"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-prev"/></svg></button><button id="next" class="icon-button" aria-label="Next photo"><svg viewBox="0 0 24 24" class="icon " aria-hidden="true"><use href="#i-next"/></svg></button></div></div></dialog>
+<footer><div class="wrap foot-inner"><a class="foot-brand" href="index.html">Birthday Post<span>.</span></a><span>For Swinal, from a childhood friend.</span><a href="#top">Back to top</a></div></footer></body></html>
