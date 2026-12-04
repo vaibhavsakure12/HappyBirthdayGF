@@ -19,6 +19,7 @@
 .birthday-intro::backdrop { background: var(--night, #203e35); }
 .delivery-room {
   min-height: 100%;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
   display: grid;
   grid-template-rows: auto 1fr;
   background:
@@ -140,10 +141,36 @@
 .birthday-intro[data-step="blown"] .candle-light { opacity: 0; transition: opacity .3s; }
 .replay-intro { color: var(--ink); }
 @media (max-width: 530px) {
-  .delivery-bar { padding-block: .8rem; }
+  .delivery-bar { width: calc(100% - 2rem); padding-block: .45rem; }
   .delivery-bar .brand { font-size: 1.35rem; }
-  .delivery-center { padding-bottom: 3rem; }
-  .delivery-art { margin-block: 1.4rem 1rem; }
+  .delivery-center { grid-template-columns: minmax(0, 1fr); padding: 1.25rem 1rem clamp(1.25rem, 5vh, 3rem); }
+  .delivery-heading h2 { font-size: clamp(2.2rem, 10.8vw, 3.45rem); text-wrap: balance; }
+  .delivery-heading p { margin-top: .55rem; max-width: 29ch; line-height: 1.45; }
+  .delivery-action { width: min(100%, 24rem); min-width: 0; }
+  .delivery-art { width: min(100%, 53svh); margin-block: clamp(.4rem, 2svh, 1.4rem); }
+  .delivery-cta { width: 100%; max-width: 21rem; }
+}
+@media (max-width: 530px) and (max-height: 34rem) {
+  .delivery-center { padding-block: .75rem 1rem; }
+  .delivery-art { width: min(100%, 43svh); margin-block: .35rem; }
+}
+@media (orientation: landscape) and (min-width: 30rem) and (max-width: 64rem) and (max-height: 32rem) {
+  .delivery-bar { width: 92%; padding-block: .15rem; }
+  .delivery-bar .brand { font-size: 1.3rem; }
+  .delivery-center {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 1rem;
+    width: min(92%, 48rem);
+    margin-inline: auto;
+    padding: 1rem 0;
+    text-align: left;
+  }
+  .delivery-heading h2 { font-size: clamp(2.1rem, 5.6vw, 3.3rem); text-wrap: balance; }
+  .delivery-heading p { margin: .5rem 0 0; line-height: 1.4; }
+  .delivery-action { width: 100%; }
+  .delivery-art { width: min(100%, 70svh); margin: 0 0 .35rem; }
+  .delivery-cta { width: 100%; max-width: 18rem; padding-inline: .65rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .birthday-intro[data-step="mail"] .mail-envelope { animation: mail-float 3.4s ease-in-out infinite alternate; }
