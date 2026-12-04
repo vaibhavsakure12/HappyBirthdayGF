@@ -30,7 +30,6 @@
 .delivery-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   width: min(89%, 77rem);
   margin: auto;
   padding: 1.3rem 0;
@@ -38,8 +37,7 @@
 }
 .delivery-bar .brand { font-size: 1.55rem; }
 .delivery-bar .brand-period { color: #f4a8a0; }
-.skip-intro, .replay-intro { padding: .5rem .15rem; border: 0; background: transparent; font-size: .91rem; text-decoration: underline; text-underline-offset: .25em; }
-.skip-intro { min-height: 2.75rem; color: #f3e9d4; }
+.replay-intro { padding: .5rem .15rem; border: 0; background: transparent; font-size: .91rem; text-decoration: underline; text-underline-offset: .25em; }
 .delivery-center {
   display: grid;
   align-content: center;
@@ -62,7 +60,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .delivery-action:focus-visible { outline: none; }
-.delivery-action:focus-visible .delivery-cta, .skip-intro:focus-visible { outline: 3px solid #f9d795; outline-offset: 6px; }
+.delivery-action:focus-visible .delivery-cta { outline: 3px solid #f9d795; outline-offset: 6px; }
 .delivery-action[aria-disabled="true"] { cursor: default; }
 .delivery-art {
   display: block;
