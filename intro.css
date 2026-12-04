@@ -1,0 +1,166 @@
+/* The opening card is its own sheet of birthday stationery. */
+.birthday-intro {
+  --night: #203e35;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  color: #fff5e0;
+  background: var(--night);
+  box-shadow: none;
+  overscroll-behavior: contain;
+}
+.birthday-intro::backdrop { background: var(--night, #203e35); }
+.delivery-room {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background:
+    radial-gradient(ellipse at 50% 47%, #50705a6b, transparent 58%),
+    radial-gradient(#fff4cf17 .7px, transparent .9px) 0 0 / 7px 7px,
+    #203e35;
+}
+.delivery-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(89%, 77rem);
+  margin: auto;
+  padding: 1.3rem 0;
+  border-bottom: 1px solid #e5d9b933;
+}
+.delivery-bar .brand { font-size: 1.55rem; }
+.delivery-bar .brand-period { color: #f4a8a0; }
+.skip-intro, .replay-intro { padding: .5rem .15rem; border: 0; background: transparent; font-size: .91rem; text-decoration: underline; text-underline-offset: .25em; }
+.skip-intro { min-height: 2.75rem; color: #f3e9d4; }
+.delivery-center {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 2rem 1rem 4.5rem;
+  text-align: center;
+}
+.delivery-heading h2 { font-size: clamp(3rem, 6.7vw, 6.3rem); line-height: 1.09; }
+.delivery-heading em { font-weight: inherit; color: #f4b0a5; }
+.delivery-heading p { max-width: 36rem; margin: .7rem auto 0; color: #e3e4d1; font-size: clamp(1rem, 1.55vw, 1.15rem); text-wrap: balance; }
+.delivery-action {
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 1rem;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.delivery-action:focus-visible { outline: none; }
+.delivery-action:focus-visible .delivery-cta, .skip-intro:focus-visible { outline: 3px solid #f9d795; outline-offset: 6px; }
+.delivery-action[aria-disabled="true"] { cursor: default; }
+.delivery-art {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: min(29rem, 87vw, max(18rem, 68vh));
+  aspect-ratio: 1.45;
+  margin: .9rem 0 .35rem;
+}
+.mail-envelope {
+  position: absolute;
+  inset: 18% 12% 11%;
+  transform: rotate(-6deg);
+  transform-style: preserve-3d;
+  perspective: 55rem;
+  filter: drop-shadow(0 12px 10px #112b235e);
+}
+.mail-liner, .mail-pocket, .mail-flap, .mail-insert { position: absolute; inset: 0; border-radius: .35rem; }
+.mail-liner { background: repeating-linear-gradient(135deg,#ba5763 0 7px,#f8d0b8 7px 11px); border: 2px solid #efd7b9; }
+.mail-insert {
+  inset: 5% 5% 8%;
+  display: grid;
+  align-content: start;
+  padding: .55rem;
+  border: 1px solid #c47f7e;
+  color: #aa4756;
+  background: #fff9e9;
+  font: 700 clamp(1.8rem,5vw,3rem)/1.1 var(--script);
+}
+.mail-pocket {
+  overflow: hidden;
+  background: linear-gradient(145deg, #ecd2ab, #fff0d8 53%, #ead1ac);
+  clip-path: polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);
+}
+.mail-pocket::before, .mail-pocket::after { content: ""; position: absolute; }
+.mail-pocket::before { inset: 0; background: linear-gradient(32deg, transparent 49.6%, #b6906c 50%, transparent 50.45%) right bottom/52% 52% no-repeat, linear-gradient(-32deg, transparent 49.6%, #b6906c 50%, transparent 50.45%) left bottom/52% 52% no-repeat; }
+.mail-pocket::after { bottom: 0; inset-inline: 0; height: .45rem; background: repeating-linear-gradient(125deg,#b85b65 0 12px,#fff1d9 12px 24px,#789483 24px 36px,#fff1d9 36px 48px); }
+.mail-flap {
+  background: linear-gradient(164deg,#fff1d6 8%,#f2dbb8 72%);
+  clip-path: polygon(0 0,100% 0,100% 2%,52% 60%,49% 60%,0 2%);
+  transform-origin: top center;
+}
+.wax-seal {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%) rotate(7deg);
+  width: 16%;
+  aspect-ratio: 1;
+  border: 3px solid #b75c65;
+  border-radius: 48% 53% 45% 52%;
+  background: #ab4452;
+  box-shadow: inset 0 0 0 2px #ce7379, 1px 3px 3px #64413345;
+}
+.wax-seal img { width: 62%; filter: sepia(.45) brightness(1.05); }
+.postmark { position: absolute; bottom: 9%; left: 6%; display: grid; place-content: center; width: 15%; aspect-ratio: 1; border: 3px double #788779; border-radius: 50%; color: #586b5d; font: 700 .69rem/.98 var(--mono); transform: rotate(-12deg); letter-spacing: .08em; }
+.postmark span { font-size: 1.22em; }
+.mail-name { position: absolute; bottom: 9%; right: 8%; color: #526b56; font: 600 clamp(1.45rem,3.7vw,2.25rem)/1 var(--script); }
+.envelope-shadow { position: absolute; left: 24%; right: 20%; bottom: 7%; height: 7%; background: #132b23; border-radius: 50%; filter: blur(.65rem); opacity: .4; }
+.mail-spark { position: absolute; color: #e7be78; line-height: 1; }
+.spark-a { top: 21%; left: 3%; font-size: 1.7rem; transform: rotate(-14deg); }
+.spark-b { bottom: 17%; left: 6%; font-size: 1.1rem; }
+.spark-c { right: 4%; top: 14%; font-size: 1.2rem; }
+.spark-d { right: 2%; bottom: 18%; font-size: 2rem; transform: rotate(14deg); }
+.delivery-cta { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.1rem; padding: .7rem 1.4rem; background: #f3b1a6; border: 1px solid #f6c9b8; border-radius: .5rem; color: #432c29; box-shadow: 0 3px 0 #ac7166; font-weight: 700; transition: background .15s, transform .15s; }
+.delivery-action:hover .delivery-cta { background: #f9c0b4; }
+.delivery-action:active .delivery-cta { transform: translateY(2px); }
+.candle-scene { position: absolute; opacity: 0; visibility: hidden; display: grid; place-items: center; inset: 3% 19% 0; }
+.candle-scene .sundae { position: relative; width: 100%; height: 100%; }
+.candle-light { position: absolute; top: 8%; left: 38%; width: 54%; aspect-ratio: 1; transform: translate(-50%,-40%); background: radial-gradient(circle,#fbd87c55,transparent 70%); }
+.birthday-intro:is([data-step="candle"],[data-step="blown"]) :is(.mail-envelope,.envelope-shadow) { visibility: hidden; }
+.birthday-intro:is([data-step="candle"],[data-step="blown"]) .candle-scene { opacity: 1; visibility: visible; }
+.birthday-intro[data-step="blown"] { --flame-opacity: 0; }
+.birthday-intro[data-step="blown"] .candle-light { opacity: 0; transition: opacity .3s; }
+.replay-intro { color: var(--ink); }
+@media (max-width: 530px) {
+  .delivery-bar { padding-block: .8rem; }
+  .delivery-bar .brand { font-size: 1.35rem; }
+  .delivery-center { padding-bottom: 3rem; }
+  .delivery-art { margin-block: 1.4rem 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .birthday-intro[data-step="mail"] .mail-envelope { animation: mail-float 3.4s ease-in-out infinite alternate; }
+  .birthday-intro[data-step="opening"] .wax-seal { animation: unseal .3s ease-in both; }
+  .birthday-intro[data-step="opening"] .mail-flap { animation: lift-flap .45s .1s ease-out both; }
+  .birthday-intro[data-step="opening"] .mail-insert { animation: lift-card .58s .25s ease-out both; }
+  .birthday-intro[data-step="opening"] .mail-envelope { animation: clear-envelope .25s .64s ease-in both; }
+  .birthday-intro[data-step="candle"] .candle-scene { animation: present-sundae .38s ease-out both; --flame-animation: flicker .8s ease-in-out infinite alternate; }
+  .birthday-intro[data-step="blown"] .delivery-room { animation: reveal-cover .48s .97s ease-in both; }
+  .birthday-intro[data-step="blown"] { background: transparent; }
+  .birthday-intro[data-step="blown"]::backdrop { background: transparent; }
+  @keyframes mail-float { to { transform: translateY(-.35rem) rotate(-4deg); } }
+  @keyframes unseal { to { opacity: 0; transform: translate(-50%,-85%) scale(1.15) rotate(-12deg); } }
+  @keyframes lift-flap { to { transform: rotateX(164deg); opacity: .65; } }
+  @keyframes lift-card { to { transform: translateY(-40%) rotate(3deg); } }
+  @keyframes clear-envelope { to { opacity: 0; transform: translateY(12%) rotate(-3deg); } }
+  @keyframes present-sundae { from { opacity: 0; transform: translateY(1rem) scale(.9); } }
+  @keyframes flicker { to { transform: scaleX(.86) scaleY(1.12) rotate(5deg); } }
+  @keyframes reveal-cover { to { opacity: 0; } }
+}

@@ -114,7 +114,8 @@ h2 span { color: var(--berry); }
 .wish-copy > p:not(.kicker,.wish-status) { color: var(--muted); margin-block: 1rem 1.2rem; }
 .wish-status:not(:empty) { margin-top: .9rem; font: 600 1.5rem/1.2 var(--script); }
 .sundae { width: 100%; overflow: visible; }
-.wish-made .flame { opacity: 0; }
+.wish-made { --flame-opacity: 0; }
+.flame { opacity: var(--flame-opacity, 1); transform-box: fill-box; transform-origin: center bottom; animation: var(--flame-animation, none); }
 .dessert { position: relative; }
 .confetti { pointer-events: none; position: absolute; inset: 0; overflow: visible; }
 .confetti i { position: absolute; top: 25%; left: 45%; width: .42rem; height: .72rem; border-radius: 2px; background: var(--c); animation: sprinkle 1.15s ease-out forwards; }
